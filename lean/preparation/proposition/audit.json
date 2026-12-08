@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For j = 1, length is five and the prescribed standardization singles out the permutation 14325. The target quantifies from j = 1.",
+      "clause": "actual-permutation-count",
+      "conclusion": "Each qualifying permutation contributes exactly once to A(j).",
+      "definitions": "Equiv.Perm is the set of actual bijections on the finite set of positions and values. Nat.card counts the subtype carrying the packing predicate.",
+      "dependencies": "Mathlib supplies finite types, Equiv.Perm and Nat.card.",
+      "hypotheses": "Definition 2.6 gives length 5 + (j − 1)(5 − 2) = 3j + 2. Adding one identifies Fin at that length with the paper's [3j+2].",
+      "nonvacuity": "The paper's item 11 lists A(1) = 1.",
+      "quantifiers": "For every positive integer j, A(j) counts all qualifying permutations.",
+      "scope_and_credit": "Definitions 2.5–2.6 fix the objects counted by Blitvić, Kammoun and Steingrímsson. The same domain appears in their separate modulo-ten observation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For t = 0 the window begins at position 1. For t = j − 1 it ends at position 3j + 2.",
+      "clause": "prescribed-windows",
+      "conclusion": "Exactly the starting positions in Definition 2.6 are checked by the predicate.",
+      "definitions": "Definition 2.6 prescribes stride K − m = 3 and j windows. Adding one converts Lean's position 3t + a to the paper's position.",
+      "dependencies": "Fin bounds and natural arithmetic justify the window indices.",
+      "hypotheses": "Windows have length five and consecutive prescribed windows overlap at two positions.",
+      "nonvacuity": "Every j ≥ 1 includes the first window and all five offsets.",
+      "quantifiers": "The packing predicate checks every t in Fin j and every offset a in Fin 5.",
+      "scope_and_credit": "Blitvić, Kammoun and Steingrímsson, Definition 2.6 and equation (2.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal offsets yield false on each side. Each pair of distinct offsets has the order specified by 14325.",
+      "clause": "strict-relative-order",
+      "conclusion": "The biconditional implements order isomorphism as defined in the paper.",
+      "definitions": "The rank vector ![0, 3, 2, 1, 4] is the paper's pattern 14325 after subtracting one from each rank.",
+      "dependencies": "Definitions 2.2, 2.3 and 2.6 and the Fin order.",
+      "hypotheses": "Both comparisons use strict order, and the occurrence occupies a contiguous window.",
+      "nonvacuity": "At j = 1 the permutation with rank vector ![0, 3, 2, 1, 4] satisfies all comparisons.",
+      "quantifiers": "Each of the j windows satisfies the comparison for every ordered pair of offsets.",
+      "scope_and_credit": "The paper uses order isomorphism within consecutive occurrences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For j = 1 the only possible starting position is the prescribed one. At larger j the predicate continues to check the same regularly spaced windows.",
+      "clause": "additional-occurrences",
+      "conclusion": "The cardinality includes every permutation satisfying the prescribed windows, with any additional occurrences allowed.",
+      "definitions": "The predicate ranges over the prescribed windows. A permutation qualifies whenever all these windows realize the pattern.",
+      "dependencies": "The subtype is defined by packs alone.",
+      "hypotheses": "Definition 2.6 and Remark 2.7 allow additional occurrences.",
+      "nonvacuity": "The first-window example and the counts in item 11 exhibit qualifying permutations.",
+      "quantifiers": "The subtype imposes the packing predicate on each permutation.",
+      "scope_and_credit": "Remark 2.7 explicitly gives the allowance used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent p = 0 and equal exponents p = i are included in the exception set. The source's j = 8 uses (3,0) and j = 15 uses (3,3).",
+      "clause": "four-divisibility-outside-exceptions",
+      "conclusion": "The actual packing count is a multiple of four at every index covered by the hypotheses.",
+      "definitions": "For positive j, the paper's j = 2^i + 2^p − 1 is equivalent to j + 1 = 2^i + 2^p.",
+      "dependencies": "Natural powers and divisibility, plus the packing count above.",
+      "hypotheses": "The hypotheses are j ≥ 1 and the absence of a pair satisfying the exponent condition.",
+      "nonvacuity": "At j = 6, 7 has three binary ones and cannot be the sum of two powers of two. This is an index covered by the implication.",
+      "quantifiers": "For every natural j ≥ 1, exclude the existence of any natural exponents i, p with p ≤ i and the displayed equality.",
+      "scope_and_credit": "This is the all-but direction in the second paragraph of §7 item 11 on p. 49. TrureTuring's pinned count_mod_four_iff proves the exact exception criterion, from which this direction follows by contraposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9a8ccf4600f6d0d558539a424bb4a31358502b7151afeb66cf702ca55d84e773",
+  "repository": "lean4human/L4H-20261208-191335-C431-BKS14325OverlapTwoDivisibilityByFour",
+  "reviewer_operation": "site-review-0FDzyxp8NbMz3GvW9u0oRwQ7MGNkezieTG_7Hbgt9_Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The submitted bilingual statement, frozen manuscript and registered Lean file express the positive-index implication in the second paragraph of §7 item 11 of arXiv:2610.29846v1. The two-position overlap fixes stride three. Both formulations count actual permutations by checking the same strict comparisons in the prescribed windows, with additional occurrences permitted. The displayed source exception is equivalent to the Lean power-sum condition including zero and equal exponents. The original authors' observation and the later exact Lean theorem have their respective attributions.",
+  "source_digest": "c1efafc6c835aa5cd063b123bb936c670eaefcbcb74b533cb871a83a768bfb37",
+  "target_id": "proposition"
+}
