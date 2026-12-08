@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the number of permutations $\\sigma$ of $\\{1,\\ldots,3j+2\\}$",
+      "id": "actual-permutation-count",
+      "lean_fragment": "Nat.card {w : Equiv.Perm (Fin (5 + (j - 1) * 3)) //\n    BKS14325DivisibleByFour.packs j w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each length-five window starting at $1+3t$, for $0\\le t<j$",
+      "id": "prescribed-windows",
+      "lean_fragment": "⟨t.val * 3 + a.val, by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma_{3t+a}<\\sigma_{3t+b}\\quad\\Longleftrightarrow\\quad r_a<r_b.",
+      "id": "strict-relative-order",
+      "lean_fragment": "∀ (t : Fin j) (a b : Fin 5),\n    (w (BKS14325DivisibleByFour.windowIndex j t a) <\n      w (BKS14325DivisibleByFour.windowIndex j t b) ↔\n      BKS14325DivisibleByFour.pattern a < BKS14325DivisibleByFour.pattern b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Further occurrences at other starting positions are allowed.",
+      "id": "additional-occurrences",
+      "lean_fragment": "BKS14325DivisibleByFour.packs j w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $j\\ge 1$ for which there are no nonnegative integers $p\\le i$ with $j+1=2^i+2^p$, is $A(j)$ divisible by $4$?",
+      "id": "four-divisibility-outside-exceptions",
+      "lean_fragment": "∀ j : ℕ, 1 ≤ j →\n    (¬ ∃ i p : ℕ, p ≤ i ∧ j + 1 = 2 ^ i + 2 ^ p) →\n    4 ∣ BKS14325DivisibleByFour.count j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4bfc8ddb1016abf387ce4e561da1379049449007",
+  "reading": {
+    "en": {
+      "contribution": "Section 7 item 11 proposes that four divides the actual permutation count at each positive index outside the indicated exception set.",
+      "credit": "Natasha Blitvić, Mohammed Slim Kammoun and Einar Steingrímsson give the observation in arXiv:2610.29846v1, §7 item 11, second paragraph, p. 49. TrureTuring later formalized the exact exception criterion as count_mod_four_iff at b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+      "motivation": "The counts of 14325 packings with overlaps of two display a divisibility pattern indexed by sums of powers of two.",
+      "statement": "For an integer $j\\ge 1$, let $A(j)$ be the number of permutations $\\sigma$ of $\\{1,\\ldots,3j+2\\}$ such that each length-five window starting at $1+3t$, for $0\\le t<j$, has the relative order of the consecutive pattern $14325$. With $(r_1,\\ldots,r_5)=(1,4,3,2,5)$, this means that for every such $t$ and every $a,b\\in\\{1,\\ldots,5\\}$,\n$$\n\\sigma_{3t+a}<\\sigma_{3t+b}\\quad\\Longleftrightarrow\\quad r_a<r_b.\n$$\nFurther occurrences at other starting positions are allowed.\n\nFor every $j\\ge 1$ for which there are no nonnegative integers $p\\le i$ with $j+1=2^i+2^p$, is $A(j)$ divisible by $4$?",
+      "title": "Blitvić–Kammoun–Steingrímsson §7 item 11 on divisibility by 4 for overlap-two packings of 14325"
+    },
+    "zh": {
+      "contribution": "第 7 节第 11 项第二段提出，除所列例外下标外，每个正整数下标对应的置换计数应能被 4 整除。",
+      "credit": "Natasha Blitvić、Mohammed Slim Kammoun 和 Einar Steingrímsson 在 arXiv:2610.29846v1 第 49 页给出该观察。TrureTuring 在固定提交 b89bb4cfce96ac716857dc8d6ff588befbf65ffd 中以 count_mod_four_iff 形式化了确切的例外判据。",
+      "motivation": "模式 14325 的重叠两位装填计数呈现与两个二次幂之和有关的整除规律。",
+      "statement": "对正整数 $j$，记 $A(j)$ 为集合 $\\{1,\\ldots,3j+2\\}$ 上满足下列条件的置换 $\\sigma$ 的个数。对每个 $0\\le t<j$，从第 $1+3t$ 位开始的连续五项窗口都与模式 $14325$ 有相同的相对大小次序。令 $(r_1,\\ldots,r_5)=(1,4,3,2,5)$，即对每个这样的 $t$ 及任意 $a,b\\in\\{1,\\ldots,5\\}$，都有\n$$\n\\sigma_{3t+a}<\\sigma_{3t+b}\\quad\\Longleftrightarrow\\quad r_a<r_b.\n$$\n允许在其他起始位置额外出现同一模式。\n\n对每个 $j\\ge 1$，若不存在满足 $p\\le i$ 且 $j+1=2^i+2^p$ 的非负整数 $i,p$，$A(j)$ 是否能被 $4$ 整除？",
+      "title": "Blitvić–Kammoun–Steingrímsson 第 7 节第 11 项中 14325 重叠两位装填计数的 4 整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-191335-C431-BKS14325OverlapTwoDivisibilityByFour",
+  "review_scope": {
+    "boundary_cases": "The first admissible index is j = 1. The possible exceptions include p = 0 and p = i. The final window ends at 3j + 2 in the paper's indexing.",
+    "correspondence": {
+      "conclusion": "Four divides A(j) whenever both hypotheses hold.",
+      "correspondence": "Adding one to the Fin indices and ranks recovers the paper's indexing and the ranks (1,4,3,2,5). The quantifier over Fin j and the pairwise order biconditional implement Definitions 2.2 and 2.6. Nat.card counts every qualifying permutation once.",
+      "definitions": "A(j) counts permutations of [3j+2] realizing 14325 in every length-five window beginning at 1+3t for 0 ≤ t < j. Further occurrences are allowed.",
+      "hypotheses": "The index is positive. There is no pair of natural exponents p ≤ i with j + 1 = 2^i + 2^p.",
+      "reviewer": "site-review-0FDzyxp8NbMz3GvW9u0oRwQ7MGNkezieTG_7Hbgt9_Q",
+      "scope": "The target is the all-but implication of the second paragraph. The first paragraph concerns residues modulo ten. Item 10 concerns 135289467 at overlap three, and Conjecture 7.1 concerns extremal counts.",
+      "source_statement": "arXiv:2610.29846v1, §7 item 11, second paragraph, p. 49, with Definitions 2.2, 2.3 and 2.6 and Remark 2.7 on pp. 6–7."
+    },
+    "dependencies": "Definitions 2.2–2.3 and 2.6 and Remark 2.7 give the packing convention. The frozen target itself imports Mathlib.",
+    "domains": "Natural window counts with j ≥ 1, permutations on Fin (5 + (j − 1) * 3), window indices in Fin j, comparison offsets in Fin 5 and natural exponents.",
+    "nonvacuity": "The paper lists A(1) = 1 and A(6) = 902796. The index 6 satisfies the outside-exception hypothesis because j + 1 = 7 has three binary ones.",
+    "preparer": "site-publication-4bfc8ddb1016abf387ce4e561da1379049449007",
+    "reviewer": "site-review-0FDzyxp8NbMz3GvW9u0oRwQ7MGNkezieTG_7Hbgt9_Q",
+    "source_sha256": "c1efafc6c835aa5cd063b123bb936c670eaefcbcb74b533cb871a83a768bfb37",
+    "target_digest": "789e036ec91d6ceb29b30bc8ad795e0f123d726d007df031e5b375b5ccf9b113"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Natasha Blitvić",
+      "Mohammed Slim Kammoun",
+      "Einar Steingrímsson"
+    ],
+    "locator": "§7, item 11, second paragraph, p. 49.",
+    "path": "README.md",
+    "prior_credit": "Blitvić, Kammoun and Steingrímsson stated the divisibility regularity in arXiv:2610.29846v1. TrureTuring later proved the exact exception criterion in Lean as BlitvicKammounSteingrimsson14325Core.count_mod_four_iff at b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+    "revision": "4bfc8ddb1016abf387ce4e561da1379049449007",
+    "sha256": "c1efafc6c835aa5cd063b123bb936c670eaefcbcb74b533cb871a83a768bfb37"
+  },
+  "source_digest": "c1efafc6c835aa5cd063b123bb936c670eaefcbcb74b533cb871a83a768bfb37",
+  "sources": {
+    "README.md": {
+      "sha256": "c1efafc6c835aa5cd063b123bb936c670eaefcbcb74b533cb871a83a768bfb37"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The ranks of 14325, with positions and values numbered from zero. -/\ndef BKS14325DivisibleByFour.pattern : Fin 5 → Fin 5 :=\n  ![0, 3, 2, 1, 4]\n\n/-- Position `a` of window `t` in the overlap-two packing. -/\ndef BKS14325DivisibleByFour.windowIndex (j : ℕ) (t : Fin j) (a : Fin 5) :\n    Fin (5 + (j - 1) * 3) :=\n  ⟨t.val * 3 + a.val, by omega⟩\n\n/-- Every prescribed window has the strict relative order of 14325.\nOccurrences at any other starting position are allowed. -/\ndef BKS14325DivisibleByFour.packs (j : ℕ)\n    (w : Equiv.Perm (Fin (5 + (j - 1) * 3))) : Prop :=\n  ∀ (t : Fin j) (a b : Fin 5),\n    (w (BKS14325DivisibleByFour.windowIndex j t a) <\n      w (BKS14325DivisibleByFour.windowIndex j t b) ↔\n      BKS14325DivisibleByFour.pattern a < BKS14325DivisibleByFour.pattern b)\n\n/-- The number of actual permutations satisfying the prescribed windows. -/\nnoncomputable def BKS14325DivisibleByFour.count (j : ℕ) : ℕ :=\n  Nat.card {w : Equiv.Perm (Fin (5 + (j - 1) * 3)) //\n    BKS14325DivisibleByFour.packs j w}\n\n/-- Blitvić–Kammoun–Steingrímsson, arXiv:2610.29846v1, §7 item 11,\nsecond assertion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ j : ℕ, 1 ≤ j →\n    (¬ ∃ i p : ℕ, p ≤ i ∧ j + 1 = 2 ^ i + 2 ^ p) →\n    4 ∣ BKS14325DivisibleByFour.count j\n",
+    "state": "preparing",
+    "target_digest": "789e036ec91d6ceb29b30bc8ad795e0f123d726d007df031e5b375b5ccf9b113"
+  },
+  "target_id": "proposition"
+}
