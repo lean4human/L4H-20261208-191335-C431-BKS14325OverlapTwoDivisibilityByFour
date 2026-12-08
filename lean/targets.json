@@ -9,5 +9,35 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-191335-C431-BKS14325OverlapTwoDivisibilityByFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $j\\ge 1$, let $A(j)$ be the number of permutations $\\sigma$ of $\\{1,\\ldots,3j+2\\}$ such that each length-five window starting at $1+3t$, for $0\\le t<j$, has the relative order of the consecutive pattern $14325$. With $(r_1,\\ldots,r_5)=(1,4,3,2,5)$, this means that for every such $t$ and every $a,b\\in\\{1,\\ldots,5\\}$,\n$$\n\\sigma_{3t+a}<\\sigma_{3t+b}\\quad\\Longleftrightarrow\\quad r_a<r_b.\n$$\nFurther occurrences at other starting positions are allowed.\n\nFor every $j\\ge 1$ for which there are no nonnegative integers $p\\le i$ with $j+1=2^i+2^p$, is $A(j)$ divisible by $4$?",
+          "title": "Blitvić–Kammoun–Steingrímsson §7 item 11 on divisibility by 4 for overlap-two packings of 14325",
+          "value": "The divisibility law relates the count of permutations realizing regularly overlapping windows to the binary expansion of the number of windows plus one."
+        },
+        "zh": {
+          "statement": "对正整数 $j$，记 $A(j)$ 为集合 $\\{1,\\ldots,3j+2\\}$ 上满足下列条件的置换 $\\sigma$ 的个数。对每个 $0\\le t<j$，从第 $1+3t$ 位开始的连续五项窗口都与模式 $14325$ 有相同的相对大小次序。令 $(r_1,\\ldots,r_5)=(1,4,3,2,5)$，即对每个这样的 $t$ 及任意 $a,b\\in\\{1,\\ldots,5\\}$，都有\n$$\n\\sigma_{3t+a}<\\sigma_{3t+b}\\quad\\Longleftrightarrow\\quad r_a<r_b.\n$$\n允许在其他起始位置额外出现同一模式。\n\n对每个 $j\\ge 1$，若不存在满足 $p\\le i$ 且 $j+1=2^i+2^p$ 的非负整数 $i,p$，$A(j)$ 是否能被 $4$ 整除？",
+          "title": "Blitvić–Kammoun–Steingrímsson 第 7 节第 11 项中 14325 重叠两位装填计数的 4 整除性",
+          "value": "该整除规律把指定重叠窗口的置换计数与窗口数加一的二进制形式联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Natasha Blitvić",
+          "Mohammed Slim Kammoun",
+          "Einar Steingrímsson"
+        ],
+        "locator": "§7, item 11, second paragraph, p. 49.",
+        "path": "README.md",
+        "prior_credit": "Blitvić, Kammoun and Steingrímsson stated the divisibility regularity in arXiv:2610.29846v1. TrureTuring later proved the exact exception criterion in Lean as BlitvicKammounSteingrimsson14325Core.count_mod_four_iff at b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+        "revision": "4bfc8ddb1016abf387ce4e561da1379049449007",
+        "sha256": "c1efafc6c835aa5cd063b123bb936c670eaefcbcb74b533cb871a83a768bfb37"
+      },
+      "state": "preparing",
+      "target_digest": "789e036ec91d6ceb29b30bc8ad795e0f123d726d007df031e5b375b5ccf9b113"
+    }
+  }
 }
